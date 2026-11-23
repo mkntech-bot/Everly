@@ -48,6 +48,7 @@ function Dashboard() {
   const [requestingEnd, setRequestingEnd] = useState(false);
   const [respondingEnd, setRespondingEnd] = useState(false);
   const [cancellingEnd, setCancellingEnd] = useState(false);
+  const [unreadMessages, setUnreadMessages] = useState(0);
 
   // =========================================================
   // LOAD DASHBOARD
@@ -479,6 +480,8 @@ function Dashboard() {
 
     syncRelationshipState();
 
+
+
     const interval = setInterval(
       syncRelationshipState,
       2000
@@ -626,7 +629,50 @@ function Dashboard() {
       clearInterval(interval);
     };
   }, [relationship]);
+   // RELATIONSHIP SYNC EFFECT
+useEffect(() => {
+  // Your existing relationship sync code stays here.
+}, [relationship?.id]);
 
+// UNREAD MESSAGE ALERT
+useEffect(() => {
+  if (!user?.id) return;
+
+  let active = true;
+
+  async function loadUnreadCount() {
+    const { count, error } = await supabase
+      .from("user_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("recipient_id", user.id)
+      .is("read_at", null);
+
+    if (!error && active) {
+      setUnreadMessages(count || 0);
+    }
+  }
+
+  loadUnreadCount();
+
+  const channel = supabase
+    .channel(`unread-messages-${user.id}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "user_messages",
+        filter: `recipient_id=eq.${user.id}`,
+      },
+      loadUnreadCount
+    )
+    .subscribe();
+
+  return () => {
+    active = false;
+    supabase.removeChannel(channel);
+  };
+}, [user?.id]);
   // =========================================================
   // CREATE PARTNER INVITATION
   // =========================================================
@@ -1295,13 +1341,20 @@ function Dashboard() {
             Memories
           </button>
           <button
-  className="dashboard-nav-item"
-  type="button"
-  onClick={() => navigate("/messages")}
->
-  <span>✉</span>
-  Messages
-</button>
+           className="dashboard-nav-item"
+           type="button"
+           onClick={() => navigate("/messages")}
+          >
+           <span>✉</span>
+
+           <span>Messages</span>
+
+           {unreadMessages > 0 && (
+            <span className="unread-message-badge">
+             {unreadMessages > 99 ? "99+" : unreadMessages}
+            </span>
+            )}
+          </button>
 
                   {user?.app_metadata?.role === "admin" && (
             <button

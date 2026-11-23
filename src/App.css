@@ -6165,4 +6165,17 @@ button.dashboard-feature-card {
     gap: 15px;
   }
 }
-
+.unread-message-badge {
+  margin-left: auto;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: #e85d75;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
