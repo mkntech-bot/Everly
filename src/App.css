@@ -6016,3 +6016,153 @@ button.dashboard-feature-card {
   }
 }
 
+/* =========================================
+   EVERLY MOBILE HAMBURGER SIDEBAR
+========================================= */
+
+/* Hidden on desktop */
+.mobile-menu-button {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 760px) {
+
+  .dashboard-page {
+    padding-bottom: 20px;
+  }
+
+  /* Hamburger button */
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid rgba(232, 93, 117, 0.15);
+    border-radius: 14px;
+
+    background: white;
+    color: #e85d75;
+
+    font-size: 25px;
+
+    box-shadow: 0 5px 15px rgba(232, 93, 117, 0.08);
+
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Sidebar */
+  .dashboard-sidebar {
+    position: fixed !important;
+
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: min(300px, 85vw) !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+
+    padding: 25px 18px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    border-right: 1px solid rgba(232, 93, 117, 0.12);
+    border-top: none !important;
+
+    box-shadow: 15px 0 45px rgba(50, 30, 40, 0.10);
+
+    z-index: 1001;
+
+    overflow-y: auto;
+
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+  }
+
+  /* Open sidebar */
+  .dashboard-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Show brand */
+  .dashboard-brand {
+    display: flex !important;
+    padding: 8px 12px 35px;
+  }
+
+  /* Vertical navigation */
+  .dashboard-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column !important;
+    gap: 8px;
+  }
+
+  .dashboard-nav-item {
+    width: 100% !important;
+    flex: none !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 14px !important;
+
+    gap: 13px !important;
+
+    font-size: 14px !important;
+    text-align: left !important;
+  }
+
+  /* Show all navigation items */
+  .dashboard-nav-item:nth-child(n + 5) {
+    display: flex !important;
+  }
+
+  .dashboard-sidebar-bottom {
+    display: flex !important;
+    margin-top: auto;
+  }
+
+  /* Background overlay */
+  .sidebar-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(30, 20, 30, 0.35);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 1000;
+  }
+
+  /* Main content */
+  .dashboard-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dashboard-header {
+    justify-content: flex-start;
+    gap: 15px;
+  }
+}
+

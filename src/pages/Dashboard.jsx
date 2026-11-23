@@ -22,6 +22,8 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // MOBILE SIDEBAR
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // =========================================================
   // EDIT DISPLAY NAME
@@ -1233,7 +1235,11 @@ function Dashboard() {
           SIDEBAR
       ===================================================== */}
 
-      <aside className="dashboard-sidebar">
+      <aside
+        className={`dashboard-sidebar ${
+         sidebarOpen ? "sidebar-open" : ""
+        }`}
+      >
 
         <div className="dashboard-brand">
           <span>♥</span>
@@ -1288,6 +1294,25 @@ function Dashboard() {
             <span>▣</span>
             Memories
           </button>
+          <button
+  className="dashboard-nav-item"
+  type="button"
+  onClick={() => navigate("/messages")}
+>
+  <span>✉</span>
+  Messages
+</button>
+
+                  {user?.app_metadata?.role === "admin" && (
+            <button
+              className="dashboard-nav-item"
+              type="button"
+              onClick={() => navigate("/admin/messages")}
+            >
+              <span>✉</span>
+              Admin Messages
+            </button>
+          )}
 
         </nav>
 
@@ -1318,6 +1343,12 @@ function Dashboard() {
         </div>
 
       </aside>
+      {sidebarOpen && (
+       <div
+        className="sidebar-overlay"
+        onClick={() => setSidebarOpen(false)}
+       />
+      )}
 
       {/* =====================================================
           MAIN
@@ -1326,6 +1357,14 @@ function Dashboard() {
       <main className="dashboard-main">
 
         <header className="dashboard-header">
+          <button
+            type="button"
+            className="mobile-menu-button"
+            onClick={() => setSidebarOpen(true)}
+             aria-label="Open navigation menu"
+          >
+  ☰
+</button>
 
           <div>
 
