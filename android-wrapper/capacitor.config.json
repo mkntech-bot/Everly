@@ -1,0 +1,13 @@
+{
+  "appId": "com.mkntech.everly",
+  "appName": "Everly",
+  "webDir": "www",
+  "server": {
+    "url": "https://everly-flame.vercel.app/",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
