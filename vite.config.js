@@ -5,10 +5,8 @@ import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   plugins: [
     react(),
-
     VitePWA({
       registerType: "autoUpdate",
-
       manifest: {
         name: "Everly",
         short_name: "Everly",
@@ -17,27 +15,21 @@ export default defineConfig({
         background_color: "#fff8fa",
         display: "standalone",
         orientation: "portrait",
-
         icons: [
           {
-            src: "/everly-icon-192.png",
-            sizes: "192x192",
-            type: "image/png",
+            src: "/everly-icon.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "any",
           },
           {
-            src: "/everly-icon-512.png",
-            sizes: "512x512",
-            type: "image/png",
-          },
-          {
-            src: "/everly-icon-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable",
+            src: "/everly-icon.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "maskable",
           },
         ],
       },
-
       workbox: {
         cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
