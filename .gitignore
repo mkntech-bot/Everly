@@ -12,6 +12,19 @@ dist
 dist-ssr
 *.local
 
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Capacitor / Android generated files
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -21,4 +34,4 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
+*.sw*
